@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Resume Parser</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="nav-container">
+
+      <div class="logo">
+        AI Resume Parser
+      </div>
+
+      <nav>
+        <a href="#how-it-works">How it Works</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <p class="trust-line">
+        AI Powered Resume Analysis
+      </p>
+
+      <h1>
+        Upload Your <span class="accent">Resume</span><br>
+        And Get Instant AI Analysis
+      </h1>
+
+      <p class="hero-sub">
+        Extract name, skills, education, work experience and resume score automatically.
+      </p>
+
+      <!-- UPLOAD ZONE -->
+
+      <div class="upload-zone" id="uploadZone">
+
+        <div class="upload-inner">
+
+          <div class="upload-icon">📄</div>
+
+          <h3>Drag & Drop Resume Here</h3>
+
+          <p>or click to browse</p>
+
+          <input
+            type="file"
+            id="resumeInput"
+            accept=".pdf,.docx"
+            hidden
+          />
+
+          <button class="btn-primary">
+            Select Resume
+          </button>
+
+          <p class="file-info">
+            PDF or DOCX • Maximum 10MB
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- LOADING -->
+
+  <section
+    id="loadingSection"
+    class="loading-section"
+    style="display:none;"
+  >
+
+    <div class="spinner"></div>
+
+    <h2>Analyzing Resume...</h2>
+
+    <p>Please wait while AI processes your resume</p>
+
+  </section>
+
+  <!-- RESULTS -->
+
+  <section
+    id="resultsSection"
+    class="results-section"
+    style="display:none;"
+  >
+
+    <div class="results-container">
+
+      <button
+        class="btn-secondary"
+        onclick="location.reload()"
+      >
+        Analyze Another Resume
+      </button>
+
+      <h2>Resume Analysis Result</h2>
+
+      <div class="extracted-grid">
+
+        <!-- NAME -->
+
+        <div class="info-card">
+
+          <h3>Full Name</h3>
+
+          <div id="fullName" class="value">
+            —
+          </div>
+
+        </div>
+
+        <!-- EMAIL -->
+
+        <div class="info-card">
+
+          <h3>Email</h3>
+
+          <div id="email" class="value">
+            —
+          </div>
+
+        </div>
+
+        <!-- PHONE -->
+
+        <div class="info-card">
+
+          <h3>Phone</h3>
+
+          <div id="phone" class="value">
+            —
+          </div>
+
+        </div>
+
+        <!-- SCORE -->
+
+        <div class="info-card">
+
+          <h3>Resume Score</h3>
+
+          <div id="resumeScore" class="value">
+            0
+          </div>
+
+        </div>
+
+        <!-- SKILLS -->
+
+        <div class="info-card full-width">
+
+          <h3>Skills</h3>
+
+          <ul id="skills"></ul>
+
+        </div>
+
+        <!-- EDUCATION -->
+
+        <div class="info-card full-width">
+
+          <h3>Education</h3>
+
+          <ul id="education"></ul>
+
+        </div>
+
+        <!-- EXPERIENCE -->
+
+        <div class="info-card full-width">
+
+          <h3>Experience</h3>
+
+          <ul id="experience"></ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- HOW IT WORKS -->
+
+  <section
+    id="how-it-works"
+    class="steps-section"
+  >
+
+    <h2>How It Works</h2>
+
+    <div class="steps-grid">
+
+      <div class="step-card">
+
+        <div class="step-number">1</div>
+
+        <h3>Upload Resume</h3>
+
+        <p>Select PDF or DOCX resume</p>
+
+      </div>
+
+      <div class="step-card">
+
+        <div class="step-number">2</div>
+
+        <h3>AI Parsing</h3>
+
+        <p>Gemini AI extracts information</p>
+
+      </div>
+
+      <div class="step-card">
+
+        <div class="step-number">3</div>
+
+        <h3>Get Results</h3>
+
+        <p>See extracted details instantly</p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      Built using Node.js + Gemini AI
+    </p>
+
+  </footer>
+
+  <!-- SCRIPT -->
+
+  <script src="script.js"></script>
+
+</body>
+</html>

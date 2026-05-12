@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Resume Analysis Result</title>
+
+  <link rel="stylesheet" href="results.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+  <div class="background-glow"></div>
+
+  <div class="results-wrapper">
+
+    <div class="top-section">
+
+      <h1>Resume Analysis</h1>
+
+      <p>Your resume has been analyzed successfully</p>
+
+    </div>
+
+    <!-- SCORE -->
+
+    <div class="score-card fade-up">
+
+      <h2>Resume Score</h2>
+
+      <div class="score-circle">
+
+        <span id="resumeScore">0</span>
+
+      </div>
+
+    </div>
+
+    <!-- INFO GRID -->
+
+    <div class="info-grid">
+
+      <div class="card fade-up">
+
+        <h3>Full Name</h3>
+
+        <p id="fullName">—</p>
+
+      </div>
+
+      <div class="card fade-up">
+
+        <h3>Email</h3>
+
+        <p id="email">—</p>
+
+      </div>
+
+      <div class="card fade-up">
+
+        <h3>Phone</h3>
+
+        <p id="phone">—</p>
+
+      </div>
+
+    </div>
+
+    <!-- SKILLS -->
+
+    <div class="large-card fade-up">
+
+      <h2>Skills</h2>
+
+      <div id="skills" class="tags-container"></div>
+
+    </div>
+
+    <!-- EDUCATION -->
+
+    <div class="large-card fade-up">
+
+      <h2>Education</h2>
+
+      <ul id="education"></ul>
+
+    </div>
+
+    <!-- EXPERIENCE -->
+
+    <div class="large-card fade-up">
+
+      <h2>Experience</h2>
+
+      <ul id="experience"></ul>
+
+    </div>
+
+    <button class="back-btn" onclick="window.location.href='index.html'">
+
+      Analyze Another Resume
+
+    </button>
+
+  </div>
+
+  <script>
+
+    const data = JSON.parse(localStorage.getItem('resumeData'));
+
+    if (!data) {
+
+      window.location.href = 'index.html';
+
+    }
+
+    // ======================
+    // BASIC INFO
+    // ======================
+
+    document.getElementById('fullName').textContent =
+      data.fullName || 'Not Found';
+
+    document.getElementById('email').textContent =
+      data.email || 'Not Found';
+
+    document.getElementById('phone').textContent =
+      data.phone || 'Not Found';
+
+    document.getElementById('resumeScore').textContent =
+      data.resumeScore || 0;
+
+    // ======================
+    // SKILLS
+    // ======================
+
+    const skillsContainer =
+      document.getElementById('skills');
+
+    if (data.skills && data.skills.length > 0) {
+
+      data.skills.forEach(skill => {
+
+        const tag = document.createElement('div');
+
+        tag.className = 'tag';
+
+        tag.textContent = skill;
+
+        skillsContainer.appendChild(tag);
+
+      });
+
+    }
+
+    // ======================
+    // EDUCATION
+    // ======================
+
+    const educationEl =
+      document.getElementById('education');
+
+    if (data.education && data.education.length > 0) {
+
+      data.education.forEach(item => {
+
+        const li = document.createElement('li');
+
+        // IF OBJECT
+        if (typeof item === 'object' && item !== null) {
+
+          li.textContent =
+            Object.values(item).join(' • ');
+
+        }
+
+        // IF STRING
+        else {
+
+          li.textContent = item;
+
+        }
+
+        educationEl.appendChild(li);
+
+      });
+
+    }
+
+    else {
+
+      educationEl.innerHTML =
+        '<li>No education details found</li>';
+
+    }
+
+    // ======================
+    // EXPERIENCE
+    // ======================
+
+    const experienceEl =
+      document.getElementById('experience');
+
+    if (data.experience && data.experience.length > 0) {
+
+      data.experience.forEach(item => {
+
+        const li = document.createElement('li');
+
+        // IF OBJECT
+        if (typeof item === 'object' && item !== null) {
+
+          li.textContent =
+            Object.values(item).join(' • ');
+
+        }
+
+        // IF STRING
+        else {
+
+          li.textContent = item;
+
+        }
+
+        experienceEl.appendChild(li);
+
+      });
+
+    }
+
+    else {
+
+      experienceEl.innerHTML =
+        '<li>No experience details found</li>';
+
+    }
+
+  </script>
+
+</body>
+</html>
